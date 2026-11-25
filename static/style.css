@@ -1,0 +1,195 @@
+/* ---------------------------------------------------------------------
+   Design concept: a library card catalog. An inverted index is, at its
+   core, the same idea as a card catalog drawer -- one card per term,
+   pointing you to where to find it. Results render as stamped index
+   cards on a warm paper background to make that connection visible
+   instead of using a generic search-bar-on-white-card layout.
+   --------------------------------------------------------------------- */
+
+:root {
+  --paper: #f3eedf;
+  --paper-card: #fbf8f0;
+  --ink: #25201a;
+  --ink-soft: #5b5346;
+  --stamp-red: #9c3b2e;
+  --rule: #d8cdb4;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      rgba(0, 0, 0, 0.025) 28px
+    );
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.catalog {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+.catalog__header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.catalog__eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stamp-red);
+  margin: 0 0 10px;
+}
+
+.catalog__title {
+  font-size: 42px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.catalog__subtitle {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.catalog__form {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 0;
+  margin-bottom: 24px;
+}
+
+.catalog__input {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 17px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: var(--paper-card);
+  color: var(--ink);
+  border-radius: 0;
+}
+
+.catalog__input:focus {
+  outline: 2px solid var(--stamp-red);
+  outline-offset: 1px;
+}
+
+.catalog__button {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper-card);
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.catalog__button:hover {
+  background: var(--stamp-red);
+  border-color: var(--stamp-red);
+}
+
+.catalog__meta {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+
+.catalog__results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(37, 32, 26, 0.05);
+}
+
+.card__index {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--paper-card);
+  background: var(--stamp-red);
+  width: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14px;
+}
+
+.card__body {
+  padding: 14px 18px;
+  flex: 1;
+  min-width: 0;
+}
+
+.card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dashed var(--rule);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.card__title {
+  font-size: 16px;
+  margin: 0;
+  word-break: break-word;
+}
+
+.card__score {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--stamp-red);
+  white-space: nowrap;
+}
+
+.card__snippet {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.catalog__footer {
+  text-align: center;
+  margin-top: 48px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .catalog__title { font-size: 32px; }
+  .catalog__form { flex-direction: column; }
+}

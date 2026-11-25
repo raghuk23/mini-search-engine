@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Search Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <main class="catalog">
+
+    <header class="catalog__header">
+      <p class="catalog__eyebrow">inverted index &middot; tf&ndash;idf ranking</p>
+      <h1 class="catalog__title">Mini Search Engine</h1>
+      <p class="catalog__subtitle">{{ num_docs }} documents indexed and ready to search</p>
+    </header>
+
+    <form class="catalog__form" method="GET" action="/">
+      <input
+        class="catalog__input"
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="try: python machine learning, ocean climate, computer history..."
+        autofocus
+      >
+      <button class="catalog__button" type="submit">Search</button>
+    </form>
+
+    {% if searched %}
+      <p class="catalog__meta">
+        {% if results %}
+          {{ results|length }} result{{ 's' if results|length != 1 else '' }} for
+          <strong>&ldquo;{{ query }}&rdquo;</strong>
+        {% else %}
+          No results for <strong>&ldquo;{{ query }}&rdquo;</strong> &mdash; try a different word.
+        {% endif %}
+      </p>
+    {% endif %}
+
+    <section class="catalog__results">
+      {% for r in results %}
+        <article class="card">
+          <div class="card__index">{{ loop.index }}</div>
+          <div class="card__body">
+            <div class="card__row">
+              <h2 class="card__title">{{ r.doc_id }}</h2>
+              <span class="card__score">score {{ "%.4f"|format(r.score) }}</span>
+            </div>
+            <p class="card__snippet">{{ r.snippet }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+
+    <footer class="catalog__footer">
+      <p>Built with an inverted index and TF&ndash;IDF scoring &mdash; no external search libraries.</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
