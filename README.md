@@ -11,15 +11,6 @@ same indexing and ranking code.
 ```
 "python machine learning"  →  ranked list of matching documents, scored and snippeted
 ```
-
-## Why this project
-
-If you're prepping for intern interviews, this project is small enough to read
-end-to-end in one sitting but covers concepts that come up constantly:
-inverted indexes, TF-IDF scoring, tokenization, and the basic shape of a
-ranking pipeline. It's also intentionally *not* using any search libraries —
-every piece of logic is visible and short enough to explain on a whiteboard.
-
 ## How it works
 
 ### 1. Tokenization (`search_engine/tokenizer.py`)
